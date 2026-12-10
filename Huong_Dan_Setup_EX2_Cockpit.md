@@ -1,7 +1,8 @@
 # HƯỚNG DẪN CÀI ĐẶT GEELY OS BY NAM TRAN TỪ A–Z (DỄ NHẤT & TỰ ĐỘNG HÓA 1-CLICK)
 
 > Áp dụng cho xe **Geely EX2 tại Việt Nam** (`IHU629G` — Android 9 / Flyme Auto E 1.8.0)  
-> Tổng thời gian thực hiện: **~10 phút** (không cần biết lập trình, không cần tự cài Android SDK)
+> Tổng thời gian thực hiện: **~10 phút** (không cần biết lập trình, không cần tự cài Android SDK)  
+> **Video hướng dẫn Full HD từng bước (MP4):** [Tải / Xem `Huong_Dan_Cai_Dat_GeelyOS_v1.0.mp4` (7.6 MB)](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/Huong_Dan_Cai_Dat_GeelyOS_v1.0.mp4)
 
 ---
 
