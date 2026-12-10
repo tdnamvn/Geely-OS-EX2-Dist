@@ -13,8 +13,8 @@ $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $pkg = "com.ex2cockpit.auto"
-$apkName = "GeelyOS-EX2-v2.1.0.apk"
-$apkUrl = "https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/GeelyOS-EX2-v2.1.0.apk"
+$apkName = "GeelyOS-EX2-v2.2.0.apk"
+$apkUrl = "https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/GeelyOS-EX2-v2.2.0.apk"
 $platformToolsUrl = "https://dl.google.com/android/repository/platform-tools-latest-windows.zip"
 $usbPackUrl = "https://ex2.vn/download/goi-usb-kho-ung-dung-geely-ex2-v12.zip"
 
@@ -189,11 +189,22 @@ function Run-Rollback([string]$adb, [string]$targetIp) {
     if ($bak.force_resizable_activities -ne $null -and $bak.force_resizable_activities -ne "null") {
         & $adb shell settings put global force_resizable_activities $bak.force_resizable_activities
     }
-    if ($bak.enabled_accessibility_services -ne $null -and $bak.enabled_accessibility_services -ne "null") {
-        & $adb shell settings put secure enabled_accessibility_services $bak.enabled_accessibility_services
+    if ($bak.enable_freeform_support -ne $null -and $bak.enable_freeform_support -ne "null") {
+        & $adb shell settings put global enable_freeform_support $bak.enable_freeform_support
     }
-    if ($bak.enabled_notification_listeners -ne $null -and $bak.enabled_notification_listeners -ne "null") {
-        & $adb shell settings put secure enabled_notification_listeners $bak.enabled_notification_listeners
+    if ($bak.enabled_accessibility_services -ne $null) {
+        if ($bak.enabled_accessibility_services -eq "null" -or $bak.enabled_accessibility_services -eq "") {
+            & $adb shell settings delete secure enabled_accessibility_services
+        } else {
+            & $adb shell settings put secure enabled_accessibility_services $bak.enabled_accessibility_services
+        }
+    }
+    if ($bak.enabled_notification_listeners -ne $null) {
+        if ($bak.enabled_notification_listeners -eq "null" -or $bak.enabled_notification_listeners -eq "") {
+            & $adb shell settings delete secure enabled_notification_listeners
+        } else {
+            & $adb shell settings put secure enabled_notification_listeners $bak.enabled_notification_listeners
+        }
     }
     & $adb shell appops set $pkg SYSTEM_ALERT_WINDOW default
     & $adb shell appops set $pkg WRITE_SETTINGS default
@@ -241,6 +252,7 @@ function Run-Install-Main([string]$adb, [string]$targetIp, [string]$extraAppsDir
 
     Log "=== BUOC 2: Sao luu gia tri he thong truoc khi sua doi ==="
     $curResizable = (& $adb shell settings get global force_resizable_activities | Out-String).Trim()
+    $curFreeform = (& $adb shell settings get global enable_freeform_support | Out-String).Trim()
     $curAcc = (& $adb shell settings get secure enabled_accessibility_services | Out-String).Trim()
     $curNotif = (& $adb shell settings get secure enabled_notification_listeners | Out-String).Trim()
 
@@ -249,6 +261,7 @@ function Run-Install-Main([string]$adb, [string]$targetIp, [string]$extraAppsDir
         model = $model
         device = $device
         force_resizable_activities = $curResizable
+        enable_freeform_support = $curFreeform
         enabled_accessibility_services = $curAcc
         enabled_notification_listeners = $curNotif
     } | ConvertTo-Json | Set-Content -Path $backupFile -Encoding UTF8
@@ -271,6 +284,22 @@ function Run-Install-Main([string]$adb, [string]$targetIp, [string]$extraAppsDir
     & $adb shell appops set $pkg WRITE_SETTINGS allow
     & $adb shell appops set $pkg REQUEST_INSTALL_PACKAGES allow
     & $adb shell settings put global force_resizable_activities 1
+    & $adb shell settings put global enable_freeform_support 1
+
+    # Tu dong bat Tro nang (Accessibility) cho Chia doi man hinh & Phim vo lang
+    $accComp = "$pkg/$pkg.service.SteeringWheelService"
+    if ($curAcc -eq "null" -or $curAcc -eq "") {
+        & $adb shell settings put secure enabled_accessibility_services $accComp
+    } elseif ($curAcc -notmatch [regex]::Escape($accComp)) {
+        & $adb shell settings put secure enabled_accessibility_services "$curAcc`:$accComp"
+    }
+    & $adb shell settings put secure accessibility_enabled 1
+    Log "Da tu dong bat Tro nang (Accessibility) cho Chia doi man hinh & Phim vo lang."
+
+    # Tu dong bat Doc thong bao (Bien bao Vietmap & Nhac)
+    $notifComp = "$pkg/$pkg.service.NavNotificationListenerService"
+    & $adb shell cmd notification allow_listener $notifComp 2>$null
+    Log "Da bat quyen Doc thong bao cho Bien bao Vietmap & Media."
 
     if ($optOverlay) {
         Log "WARN (Opt-in): Dang bat SYSTEM_ALERT_WINDOW cho $pkg."
@@ -305,11 +334,11 @@ function Run-Install-Main([string]$adb, [string]$targetIp, [string]$extraAppsDir
     (& $adb shell dumpsys car_service) | ForEach-Object { [void]$dumpOut.AppendLine($_) }
     $dumpOut.ToString() | Set-Content -Path $dumpFile -Encoding UTF8
 
-    Write-Host "`n>>> HOAN TAT CAI DAT GEELY OS v2.1.0! <<<`n" -ForegroundColor Green
+    Write-Host "`n>>> HOAN TAT CAI DAT GEELY OS v2.2.0! <<<`n" -ForegroundColor Green
     Write-Host "KIEM TRA AN TOAN BAT BUOC TREN XE:" -ForegroundColor Yellow
     Write-Host "  1. Vao so lui (R): Camera 360 phai bat len tuc thi (< 1 giay)."
     Write-Host "  2. Thanh dieu hoa (HVAC) & cai dat xe goc hoat dong binh thuong."
-    Write-Host "  3. Mo app Geely OS tren man hinh xe -> vao Cai dat de cap them Tro nang (Accessibility) & Doc thong bao."
+    Write-Host "  3. Tro nang (Chia doi man hinh) & Doc thong bao da duoc bat tu dong."
 }
 
 function Install-ExtraAppsFolder([string]$adb, [string]$folder) {
@@ -342,10 +371,10 @@ if ($CarIp -ne "") {
 # === INTERACTIVE ZERO-PREREQUISITE MENU ===
 Clear-Host
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "   GEELY OS BY NAM TRAN (v2.1.0) - CAI DAT TU DONG 1-CLICK" -ForegroundColor Cyan
+Write-Host "   GEELY OS BY NAM TRAN (v2.2.0) - CAI DAT TU DONG 1-CLICK" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host "  [1] Chuan bi USB mo khoa ADB cho xe Geely EX2 (Tu tai & chep vao USB)"
-Write-Host "  [2] Tu dong quet tim xe qua Wi-Fi & Cai dat Geely OS v2.1.0"
+Write-Host "  [2] Tu dong quet tim xe qua Wi-Fi & Cai dat Geely OS v2.2.0"
 Write-Host "  [3] Cai them app trong thu muc .\apks\ (MicroG, YouTube, Vietmap...)"
 Write-Host "  [4] Khoi phuc nguyen trang cai dat ADB (-Restore)"
 Write-Host "  [5] Xem ma mo menu an (#*) theo gio hien tai"

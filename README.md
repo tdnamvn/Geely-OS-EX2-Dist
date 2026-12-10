@@ -1,12 +1,12 @@
-# Geely OS by Nam Tran — Geely EX2 (Community Free Release)
+﻿# Geely OS by Nam Tran — Geely EX2 (Community Free Release)
 
 Ứng dụng nâng cấp màn hình trung tâm cho xe điện **Geely EX2** (thị trường Việt Nam — `IHU629G`, Android 9 / Flyme Auto E 1.8.0, chia sẻ miễn phí cho cộng đồng).
 
-> **Tải trực tiếp bản mới nhất (`v2.1.0`):**  
-> - **[Tải GeelyOS-EX2-v2.1.0.apk (39.9 MB)](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/GeelyOS-EX2-v2.1.0.apk)** *(Cài USB hoặc tự động)*  
+> **Tải trực tiếp bản mới nhất (`v2.2.0`):**  
+> - **[Tải GeelyOS-EX2-v2.2.0.apk (39.92 MB)](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/GeelyOS-EX2-v2.2.0.apk)** *(Cài USB hoặc tự động)*  
 > - **[Tải Cai_Dat_Tu_Dong_GeelyOS.bat](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/Cai_Dat_Tu_Dong_GeelyOS.bat)** + **[ADB_Setup_EX2Cockpit.ps1](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/ADB_Setup_EX2Cockpit.ps1)** *(Bộ cài tự động 1-Click trên Windows — tự tải ADB, tự tạo USB mở khóa, tự dò IP xe & cài APK)*  
 > - **Trang Releases:** https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases  
-> - **SHA-256 (`GeelyOS-EX2-v2.1.0.apk`):** `0F7854DF7AA0720DBFFDE753C129A28C318D4695AC8AD11406BB8D9DE31BEA41`
+> - **SHA-256 (`GeelyOS-EX2-v2.2.0.apk`):** `D3495087513AC42989BCCA4F94681EEBE596E2EF2A7FF722DB7266CE0C51DE14`
 
 ---
 
@@ -49,3 +49,4 @@
 ---
 
 *Phần mềm độc lập chia sẻ miễn phí cho cộng đồng người dùng Geely EX2 Việt Nam (`Geely OS by Nam Tran`). Người dùng tự chịu trách nhiệm khi cài đặt và vận hành theo quy định an toàn giao thông.*
+
