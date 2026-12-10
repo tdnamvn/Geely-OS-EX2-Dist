@@ -1,105 +1,109 @@
-# HƯỚNG DẪN CÀI ĐẶT & SỬ DỤNG GEELY OS BY NAM TRAN (v2.1.0 — STEP-BY-STEP)
+# HƯỚNG DẪN CÀI ĐẶT GEELY OS BY NAM TRAN TỪ A–Z (DỄ NHẤT & TỰ ĐỘNG HÓA 1-CLICK)
 
-> **Tài liệu chuẩn hóa Gatekeeper, UI/UX Pro Max & Solutions Architect** cho màn hình trung tâm **Geely EX2 (`IHU629G` — Android 9 / Flyme Auto E 1.8.0 — 6 GB RAM — Non-GMS)**  
-> Phiên bản ứng dụng: **`Geely OS by Nam Tran (v2.1.0)`** (`com.ex2cockpit.auto`, **100% tính năng Geely EX2 VN + Tự động lưu & khôi phục cấu hình khi tắt máy**)
-
----
-
-## 1. Chuẩn bị & Quy tắc an toàn bắt buộc
-
-### 1.1. Danh sách tệp cần có (`c:\Users\Administrator\Downloads\Geely\`)
-1. **`goi-usb-kho-ung-dung-geely-ex2-v12.zip`** (hoặc thư mục đã giải nén gồm 3 thư mục `3C6025_SW0E22H...`) — để kích hoạt Wireless ADB cổng `5555` qua menu ẩn.
-2. **`GeelyOS-EX2-v2.1.0.apk`** — ứng dụng Geely OS by Nam Tran chuẩn OEM (tích hợp đủ 100% cài đặt xe Geely EX2 VN, lưu đồng bộ không mất khi tắt máy, chia đôi 70/30, an toàn Camera 360).
-3. **`ADB_Setup_EX2Cockpit.ps1`** — script cài đặt sạch có kiểm tra giới hạn `whitelist ≤ 3 app`, ghi log kiểm định (`EX2_ADB_Audit_*.log`) và hỗ trợ `-Restore` hoàn tác toàn diện.
-4. *(Khuyên dùng cho Non-GMS)* Bộ APK kiến trúc **`arm64-v8a`**:
-   - **MicroG Services (`app.revanced.android.gms`)** + **YouTube ReVanced** (hoặc **SmartTube** bản tối ưu màn hình ngang).
-   - **Aurora Store** (tải Zalo, Spotify, Zing MP3, Netflix... không cần GMS nặng nề).
-   - **Vietmap Live** + **Kiki Auto** (trợ lý giọng nói tiếng Việt) / **MacroDroid** (tự động hóa rảnh tay).
-
-### 1.2. Chốt chặn an toàn tuyệt đối (Không vi phạm)
-- **KHÔNG BAO GIỜ** chạy `pm uninstall`, `pm disable`, `pm clear`, `rm -rf`, `adb root`, `adb remount` lên các gói `com.geely.*`, `com.ecarx.*`, `com.flyme.*`, `com.android.systemui`, `com.android.settings`, BMS, HVAC, ADAS hoặc Camera 360.
-- **Giới hạn tài nguyên:** Không đặt quá **3 app bên thứ ba** vào `dumpsys deviceidle whitelist` để tránh tràn 6 GB RAM và nóng chip màn hình.
-- **Bảo vệ độ trễ Camera 360:** Quyền *Overlay nổi* (`SYSTEM_ALERT_WINDOW`) được giữ ở chế độ **tùy chọn tắt mặc định** (vì thanh điều hòa/điều hướng đã tích hợp thẳng vào đáy màn hình của EX2 Cockpit v2.0).
+> Áp dụng cho xe **Geely EX2 tại Việt Nam** (`IHU629G` — Android 9 / Flyme Auto E 1.8.0)  
+> Tổng thời gian thực hiện: **~10 phút** (không cần biết lập trình, không cần tự cài Android SDK)
 
 ---
 
-## 2. Bước 1: Mở Wireless ADB (cổng `5555`) bằng USB
+## Tổng quan quy trình (Chỉ gồm 3 chặng)
 
-> *Nếu xe đã bật sẵn Wireless ADB từ trước, bỏ qua bước này và sang **Bước 2**.*
+1. **Chặng 1 (Trên máy tính Windows — 2 phút):** Bấm đúp file chạy tự động để tạo USB mở khóa ADB cho xe.
+2. **Chặng 2 (Ngồi trên xe — 4 phút):** Cắm USB vào xe → gõ mã vào app Điện thoại → bấm Update để mở cổng Wi-Fi ADB `5555` → khởi động lại màn hình.
+3. **Chặng 3 (Laptop + Xe cùng Wi-Fi — 3 phút):** Bấm đúp file chạy tự động → máy tính **tự tải ADB, tự tải APK mới nhất, tự quét tìm IP của xe, tự cài đặt & cấp quyền an toàn**.
 
-1. **Format USB sang FAT32:**
-   - Windows (USB ≤ 32 GB): `This PC` › chuột phải USB › `Format` › **FAT32**.
-   - Windows (USB > 32 GB): Dùng `guiformat` (`https://ridgecrop.co.uk/index.htm?guiformat.htm`) › chọn đúng ổ USB › `Quick Format` › `Start`.
-   - macOS: `Disk Utility` › `Erase` › **MS-DOS (FAT)** + **Master Boot Record**.
-2. Giải nén `goi-usb-kho-ung-dung-geely-ex2-v12.zip`, chép **nguyên cả 3 thư mục** `3C6025_SW0E22H...` ra **ngoài cùng gốc USB** (không giải nén `OS/update.zip`), rồi **Eject** an toàn.
-3. Lên xe (số **P**, tắt Bluetooth & CarPlay), cắm USB vào xe đợi báo **`Thiết bị USB đã kết nối`**.
-4. Mở **Ứng dụng › Điện thoại**, nhập mã theo **giờ trên màn hình xe**:
-   - Công thức: `#*` + `(Tháng + 10)` + `Ngày (2 số)` + `Giờ hệ 12h (2 số)` (nếu không lên menu, kiểm tra múi giờ xe phải là `Bangkok (Châu Á)`).
-5. Bấm ô chữ **`U`** (**`U盘升级`** — hàng 4, bên phải) → đợi dòng **`Kho ung dung: registered_reboot_to_finish`** *(dòng `Installation aborted` ở cuối là bình thường, không xóa dữ liệu)*.
-6. Đạp phanh, nhấn giữ nút **Lùi bài (`⏮`)** trên vô lăng ~15 giây để khởi động lại màn hình (~25 giây), rồi rút USB.
+*(Nếu bạn **không có laptop Windows**, xem **Mục 5** để cài 100% bằng USB trên xe.)*
 
 ---
 
-## 3. Bước 2: Cài đặt `EX2 Cockpit v2.0` & Bộ App Non-GMS (YouTube / Vietmap / Aurora)
+## Bước 0: Tải bộ công cụ cài đặt tự động về máy tính (1 lần duy nhất)
 
-### Cách A — Dùng Script PowerShell an toàn qua Wireless ADB (Khuyên dùng)
-1. Cho xe và laptop nối cùng Wi-Fi (hoặc phát Hotspot từ điện thoại). Xem IP xe trong `Cài đặt › Wi-Fi` (ví dụ `192.168.1.50`).
-2. *(Tùy chọn)* Tạo thư mục `c:\Users\Administrator\Downloads\Geely\apks` bỏ sẵn các file `microg.apk`, `youtube-revanced-arm64.apk` (hoặc `smarttube.apk`), `aurora-store.apk`, `vietmap-live.apk`.
-3. Chạy lệnh trên laptop:
-   ```powershell
-   cd c:\Users\Administrator\Downloads\Geely
-   .\ADB_Setup_EX2Cockpit.ps1 -CarIp 192.168.1.50 -AppsDir .\apks
-   ```
-   *(Script tự động sao lưu trạng thái gốc, cài APK, cấp quyền an toàn, bật `force_resizable_activities 1` cho phép đa nhiệm/cửa sổ nổi, giữ `whitelist ≤ 3`, hỗ trợ cả Split APK `.apkm`/`.xapk` giải nén thành thư mục qua `adb install-multiple -r -g`, và dump HAL đọc-chỉ ra `IHU629G_ADB_Dump.txt`.)*
-
-### Cách B — Cài thủ công Split APK (`.apkm` / `.xapk`) hoặc USB
-- Với các gói Split APK đã giải nén thành thư mục gồm `base.apk` + `split_config.*.apk`:
-  ```powershell
-  adb install-multiple -r -g base.apk split_config.arm64_v8a.apk split_config.vi.apk
-  ```
-- Hoặc chép `GeelyOS-EX2-v2.1.0.apk` + `microg.apk` + `youtube-revanced.apk` vào USB và cài qua trình quản lý file / tab **Chia màn & EQ › Chia đôi 70/30 & App USB**.
+1. Tạo một thư mục trống trên máy tính (ví dụ `C:\GeelyOS`).
+2. Tải 2 file sau từ trang Release về bỏ chung vào thư mục `C:\GeelyOS`:
+   - **[`Cai_Dat_Tu_Dong_GeelyOS.bat`](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/Cai_Dat_Tu_Dong_GeelyOS.bat)** *(file bấm đúp chạy ngay)*
+   - **[`ADB_Setup_EX2Cockpit.ps1`](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/ADB_Setup_EX2Cockpit.ps1)** *(script tự động hóa)*
+   - *(Không cần tải trước `adb.exe` hay `.apk` — script sẽ tự tải luôn giúp bạn nếu thiếu!)*
 
 ---
 
-## 4. Bước 3: Thiết lập Giao diện OEM, YouTube Non-GMS & Tính năng Pro Việt Nam
+## Bước 1: Tạo USB mở khóa ADB tự động (Bỏ qua nếu xe đã mở ADB sẵn)
 
-1. **YouTube không quảng cáo & đồng bộ tài khoản (User-Space Isolation):**
-   - Mở **MicroG Settings** → đăng nhập tài khoản Google (chỉ chạy trong user-space, không động `/system`).
-   - Mở **YouTube ReVanced** → vào `Cài đặt › ReVanced › Phát nền` chọn **Luôn bật** để nghe nhạc khi quay lại Vietmap Live. *(Hoặc dùng **SmartTube** nếu thích giao diện TV tối giản nhẹ RAM.)*
-2. **Chia đôi màn hình thông minh 70/30 (`Tab 2 › Chia đôi 70/30`):**
-   - Chọn **70% Bên trái:** `Vietmap Live` (cảnh báo tốc độ/camera phạt nguội) hoặc `Google Maps`.
-   - Chọn **30% Bên phải:** `YouTube ReVanced` hoặc `Spotify`.
-   - Bật **AudioFocus Ducking** trong Vietmap Live (giảm nhẹ âm lượng nhạc khi có giọng đọc cảnh báo thay vì ngắt video).
-3. **Trợ lý Tiếng Việt & Phím vô lăng (`Tab 3 › EQ & Trợ lý`):**
-   - Chọn app Dẫn đường mặc định (`Vietmap Live`), app Nhạc mặc định (`YouTube ReVanced` / `Spotify`), và gán bấm đúp phím `⏮` (Cam 360) / `⏭` (Chia màn 70/30).
-   - Có thể cài thêm **Kiki Auto** để ra lệnh giọng nói tiếng Việt tự nhiên.
-4. **Tự động hóa rảnh tay (Zero-Touch với MacroDroid):**
-   - *Kịch bản lên xe:* Trigger `Kết nối Bluetooth xe` → Bật `Vietmap Live` + `Phát tiếp Media` + chỉnh sáng ngày/đêm.
-   - *Kịch bản xuống xe:* Trigger `Ngắt Bluetooth xe` → Gửi phím `Media Pause` + dọn RAM app bên thứ ba trong tab `Quản lý RAM` (tuyệt đối chừa lại `MicroG`, `com.geely.*`, `com.ecarx.*`, `com.flyme.*`).
-5. **Tối ưu âm thanh loa xe (`In-Car Audio Tuning`):**
-   - Vào `Tab 3 › EQ & Trợ lý`: bật **Equalizer 5 dải** (gợi ý preset *Giọng hát rõ* hoặc *Tăng Bass* +25% BassBoost), đặt **Giới hạn âm lượng khi nổ máy 40–45%**. Nếu dùng **Wavelet**, bật chế độ *Legacy mode* cho đầu phát AOSP.
+1. Cắm **1 chiếc USB** (khuyên dùng **≤ 32 GB**, sao lưu dữ liệu cũ vì sẽ format sạch) vào máy tính Windows.
+2. Bấm đúp mở file **`Cai_Dat_Tu_Dong_GeelyOS.bat`**.
+3. Chọn phím **`1`** (`Chuẩn bị USB mở khóa ADB cho xe Geely EX2`) rồi bấm **Enter**:
+   - Script tự liệt kê ổ USB đang cắm → nhập chữ cái ổ USB của bạn (ví dụ `E`).
+   - Nếu USB chưa là `FAT32` (và ≤ 32 GB), bấm **`Y`** để script tự format sang FAT32. *(Nếu USB > 32 GB, script sẽ hiện link tải `guiformat` để format sang FAT32 trước.)*
+   - Script **tự tải gói mở khóa USB** và giải nén đúng 3 thư mục firmware ra ngoài cùng gốc USB.
+   - Cuối cùng, màn hình sẽ in sẵn **MÃ MỞ MENU ẨN NGAY LÚC NÀY** (ví dụ `#*221002`). Hãy chụp ảnh lại mã này!
+4. Chuột phải vào ổ USB trong `This PC` › chọn **Eject** rồi mới rút USB ra.
 
 ---
 
-## 5. Bước 4: Kiểm tra An toàn lái xe bắt buộc (Sau khi cài)
+## Bước 2: Cắm USB lên xe Geely EX2 để mở cổng Wi-Fi ADB (`5555`)
 
-Ngay sau khi hoàn tất cấu hình, khi xe đang đỗ an toàn, kiểm tra đủ 3 điểm:
+> *Trong lúc xe đang cài từ USB, **không tắt máy và không rút USB**.*
+
+1. Đạp phanh bật xe, để xe ở **số P**. Tắt **Bluetooth** trên màn hình xe và không cắm/nối Apple CarPlay.
+2. Cắm USB vừa tạo ở Bước 1 vào cổng USB dữ liệu của xe, đợi vài giây thấy báo **`Thiết bị USB đã kết nối`**.
+3. Mở **Ứng dụng** ở thanh dưới › mở app **Điện thoại**.
+4. Gõ mã mở menu ẩn mà script vừa tính ở Bước 1 (theo **giờ hiện trên màn hình xe**):
+   - **Công thức tự tính:** `#*` + `(Tháng + 10)` + `Ngày (2 số)` + `Giờ hệ 12h (2 số)`
+   - *Ví dụ:* Ngày `10/12` lúc `2 giờ chiều (14:xx)` → Tháng `12+10 = 22`, Ngày `10`, Giờ `02` → gõ **`#*221002`**.
+   - *Mẹo nếu gõ đúng mà menu không hiện:* Vào `Cài đặt xe › Hiển thị › Cài đặt múi giờ`, chọn **`Bangkok (Châu Á)`**, kiểm tra lại giờ xe rồi gõ lại.
+5. Menu ẩn (tiếng Trung) hiện ra → bấm vào ô bắt đầu bằng chữ **`U`** (**`U盘升级`**, hàng thứ 4, cột bên phải).
+6. Xe chạy màn hình nền đen vài giây rồi dừng lại. Tìm dòng:
+   - **`Kho ung dung: registered_reboot_to_finish`** → Thành công!  
+   *(Dòng `Installation aborted` ở cuối là bình thường do script dừng chủ động, không ảnh hưởng hay xóa dữ liệu xe.)*
+7. Đạp phanh, nhấn giữ nút **Lùi bài (`⏮`)** trên vô lăng (nằm bên trái nút micro) khoảng **15 giây** cho tới khi màn hình tắt đen và khởi động lại (~25 giây), sau đó mới rút USB ra.
+
+---
+
+## Bước 3: Tự động cài `Geely OS by Nam Tran (v2.1.0)` lên xe (1-Click)
+
+1. Trên màn hình xe, mở **Cài đặt › Wi-Fi**, kết nối vào mạng **Wi-Fi nhà** hoặc **Điểm phát Wi-Fi (Hotspot) từ điện thoại** sao cho **laptop và xe dùng chung một mạng**.
+2. Trên laptop Windows, bấm đúp lại **`Cai_Dat_Tu_Dong_GeelyOS.bat`** → chọn phím **`2`** (`Tự động quét tìm xe qua Wi-Fi & Cài đặt Geely OS v2.1.0`):
+   - Script sẽ tự tải **Android Platform Tools (`adb.exe`)** (~8 MB) nếu máy chưa có.
+   - Script tự tải **`GeelyOS-EX2-v2.1.0.apk`** nếu trong thư mục chưa có.
+   - Script **tự quét dải mạng Wi-Fi tìm màn hình xe đang mở cổng 5555** (nếu không tự thấy do router chặn quét, bạn chỉ cần gõ IP xem trong mục Wi-Fi của xe, ví dụ `192.168.1.50`).
+   - Nếu màn hình xe bật bảng hỏi *"Cho phép gỡ lỗi?"* (*Allow debugging?*), tích **"Luôn cho phép"** rồi bấm **OK**.
+3. Script tự động làm sạch toàn bộ phần còn lại:
+   - Sao lưu cấu hình gốc của xe (`IHU629G_Settings_Backup.json`).
+   - Cài **`GeelyOS-EX2-v2.1.0.apk`**.
+   - Cấp sẵn các quyền an toàn (`Vị trí`, `Micro`, `Lưu trữ`, `Write Settings`, `Cài APK`).
+   - Bật `force_resizable_activities 1` để chia đôi màn hình 70/30 mượt mọi app.
+   - Thêm vào `deviceidle whitelist` (có chốt kiểm tra **≤ 3 app** bảo vệ 6 GB RAM & nhiệt độ chip).
+   - Xuất báo cáo đọc-chỉ `IHU629G_ADB_Dump.txt` để sẵn sàng map CAN-bus Phase 2.
+
+---
+
+## Bước 4: Cài thêm YouTube không quảng cáo, Vietmap Live, Zalo (Non-GMS)
+
+Để xem YouTube không quảng cáo, đăng nhập tài khoản Google & chạy nền không bị lỗi thiếu dịch vụ Google trên Geely EX2:
+
+1. Tải các file APK bản **`arm64-v8a`** bỏ vào thư mục `C:\GeelyOS\apks\`:
+   - **MicroG Services (`app.revanced.android.gms`)** — giả lập khung Google an toàn ở user-space.
+   - **YouTube ReVanced** (hoặc **SmartTube** bản tối ưu màn hình ngang).
+   - **Vietmap Live** (cảnh báo tốc độ / camera phạt nguội) + **Aurora Store** (tải Spotify, Zalo, Zing MP3...).
+2. Bấm đúp **`Cai_Dat_Tu_Dong_GeelyOS.bat`** → chọn phím **`3`** → Script tự cài hàng loạt toàn bộ APK (kể cả Split APK) vào xe!
+
+---
+
+## Bước 5: Cách cài 100% bằng USB (Nếu không dùng laptop ở Bước 3)
+
+1. Sau khi hoàn thành **Bước 2** (hoặc dùng **Kho ứng dụng** có sẵn sau Bước 2), tải **`GeelyOS-EX2-v2.1.0.apk`** chép vào USB.
+2. Cắm USB vào xe, mở bằng trình quản lý tệp (hoặc Kho ứng dụng) để cài trực tiếp.
+3. Mở **Geely OS** trên màn hình xe → bấm icon **Bánh răng (`Cài đặt`)** góc trên phải → bấm **Cấp quyền** cho từng mục trong danh sách (Vị trí/Micro/Lưu trữ, Trợ năng Accessibility cho chia đôi 70/30 & phím vô lăng, Đọc thông báo cho biển báo Vietmap & nhạc, Ghi cài đặt hệ thống cho độ sáng Ngày/Đêm).
+4. Bấm **`Đặt / Trả màn hình chính`** để chọn **Geely OS** làm màn hình Home (muốn quay lại màn gốc bất kỳ lúc nào chỉ cần bấm lại nút này).
+
+---
+
+## Bước 6: Kiểm tra An toàn lái xe (Bắt buộc sau khi cài) & Khôi phục
 
 | Hạng mục kiểm tra | Yêu cầu đạt chuẩn |
 | :--- | :--- |
-| **1. Chuyển cần số sang R (Số lùi)** | **Camera 360 gốc** phải bật lên tức thì (`< 1 giây`), không giật, không bị che khuất. |
-| **2. Thanh điều hòa (HVAC) & Cài đặt xe gốc** | Chỉnh nhiệt độ, quạt gió, hướng gió trên thanh HVAC gốc hoạt động bình thường. |
-| **3. Đa nhiệm Vietmap + YouTube** | Mở chia đôi 70/30 chạy đồng thời, giọng đọc Vietmap chỉ làm nhỏ nhạc nền rồi tự to lại, không bị Flyme Auto đóng ngầm. |
+| **1. Chuyển cần số sang R (Số lùi)** | **Camera 360 gốc** phải bật lên tức thì (`< 1 giây`), không bị che hoặc trễ khung hình. |
+| **2. Thanh điều hòa (HVAC) & Cài đặt xe** | Thao tác điều hòa và các tính năng gốc của xe hoạt động bình thường. |
+| **3. Chạy song song Vietmap + YouTube** | Mở chia đôi **70/30** (`Chia màn & EQ › Mở chia đôi ngay`), kiểm tra giọng đọc Vietmap chỉ làm nhỏ nhạc nền chứ không ngắt video. |
 
----
-
-## 6. Bước 5: Quét Vehicle HAL (`IHU629G`) & Rollback nguyên trạng
-
-- **Quét HAL đọc-chỉ cho Phase 2:** Vào `Tab 4 (Cài đặt) › Vehicle HAL Inspector` › bấm **`Quét hệ thống IHU629G`** → **`Xuất JSON`** (lưu tại `/sdcard/Download/EX2_IHU629G_HAL_Report.json`).
-- **Ẩn nhanh khi đi bảo dưỡng hãng:** Vào `Tab 4 › Chế độ xuất xưởng` › nhập PIN bí mật › bấm **Lưu & Bật ngay** để trả về màn hình gốc Geely.
-- **Hoàn tác toàn bộ thay đổi ADB về nguyên bản:**
-  ```powershell
-  cd c:\Users\Administrator\Downloads\Geely
-  .\ADB_Setup_EX2Cockpit.ps1 -CarIp 192.168.1.50 -Restore
-  ```
-- **Khởi động lại màn hình nhanh khi cần:** Đạp phanh giữ nút **Lùi bài (`⏮`)** trên vô lăng 15 giây.
+- **Ẩn toàn bộ app khi đi bảo dưỡng:** Vào `Cài đặt › Chế độ xuất xưởng` › đặt mã PIN › bấm **Lưu & Bật ngay**.
+- **Hoàn tác toàn bộ thay đổi ADB về nguyên trạng:** Bấm đúp **`Cai_Dat_Tu_Dong_GeelyOS.bat`** → chọn **`4`** (`-Restore`).
+- **Khởi động lại màn hình nhanh khi cần:** Đạp phanh, giữ nút **Lùi bài (`⏮`)** trên vô lăng 15 giây.

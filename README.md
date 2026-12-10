@@ -3,9 +3,20 @@
 Ứng dụng nâng cấp màn hình trung tâm cho xe điện **Geely EX2** (thị trường Việt Nam — `IHU629G`, Android 9 / Flyme Auto E 1.8.0, chia sẻ miễn phí cho cộng đồng).
 
 > **Tải trực tiếp bản mới nhất (`v2.1.0`):**  
-> **[Tải GeelyOS-EX2-v2.1.0.apk (39.9 MB)](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/GeelyOS-EX2-v2.1.0.apk)**  
-> **Trang Releases:** https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases  
-> **SHA-256:** `0F7854DF7AA0720DBFFDE753C129A28C318D4695AC8AD11406BB8D9DE31BEA41`
+> - **[Tải GeelyOS-EX2-v2.1.0.apk (39.9 MB)](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/GeelyOS-EX2-v2.1.0.apk)** *(Cài USB hoặc tự động)*  
+> - **[Tải Cai_Dat_Tu_Dong_GeelyOS.bat](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/Cai_Dat_Tu_Dong_GeelyOS.bat)** + **[ADB_Setup_EX2Cockpit.ps1](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/ADB_Setup_EX2Cockpit.ps1)** *(Bộ cài tự động 1-Click trên Windows — tự tải ADB, tự tạo USB mở khóa, tự dò IP xe & cài APK)*  
+> - **Trang Releases:** https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases  
+> - **SHA-256 (`GeelyOS-EX2-v2.1.0.apk`):** `0F7854DF7AA0720DBFFDE753C129A28C318D4695AC8AD11406BB8D9DE31BEA41`
+
+---
+
+## Cài đặt siêu nhanh (Từ con số 0 chỉ 3 bước — Tự động hóa 1-Click)
+
+1. Tạo một thư mục (VD `C:\GeelyOS`), tải **`Cai_Dat_Tu_Dong_GeelyOS.bat`** và **`ADB_Setup_EX2Cockpit.ps1`** bỏ chung vào đó, rồi **bấm đúp `Cai_Dat_Tu_Dong_GeelyOS.bat`**:
+   - Chọn **`[1]`** để tự format USB FAT32, tải & chép gói mở khóa ADB lên USB + xem ngay mã `#*` mở menu ẩn.
+   - Cắm USB lên xe → mở app **Điện thoại** nhập mã `#*` → bấm ô chữ **`U`** (`U盘升级`) → đợi `registered_reboot_to_finish` → giữ nút **Lùi bài `⏮`** 15 giây khởi động lại.
+   - Cho xe & laptop nối chung Wi-Fi/Hotspot → chọn **`[2]`** để script **tự tải ADB, tự tải APK, tự quét tìm IP xe, tự cài & cấp quyền an toàn**.
+2. Xem hướng dẫn đầy đủ từng hình/từng bước tại: **[`Huong_Dan_Setup_EX2_Cockpit.md`](Huong_Dan_Setup_EX2_Cockpit.md)**
 
 ---
 
@@ -26,24 +37,6 @@
 - **Chia đôi màn hình thông minh 70/30:** 70% bên trái dẫn đường (`Vietmap Live` / `Google Maps`), 30% bên phải giải trí (`YouTube ReVanced` / `SmartTube` / `Spotify`), hỗ trợ cài APK trực tiếp từ USB & dọn 6 GB RAM (tự động bảo vệ `MicroG` và hệ thống gốc của xe).
 - **Âm thanh EQ 5 băng tần, Trợ lý Tiếng Việt & Phím vô lăng:** Tùy chỉnh EQ + BassBoost, giới hạn âm lượng khi nổ máy, bắt thao tác bấm đúp nút vô lăng `⏮` / `⏭`.
 - **An toàn lái xe & Bảo dưỡng:** Cảnh báo quá tốc độ GPS, nhắc nghỉ ngơi lái liên tục, ghim vị trí đỗ xe, bộ lọc dịu mắt đi đêm, **Chế độ xuất xưởng** ẩn app bằng mã PIN khi mang xe ra hãng, kèm **Vehicle HAL Inspector (Read-Only)**.
-
----
-
-## Hướng dẫn cài đặt nhanh
-
-Xem hướng dẫn chi tiết từng bước tại: **[Huong_Dan_Setup_EX2_Cockpit.md](Huong_Dan_Setup_EX2_Cockpit.md)**
-
-### Cách 1 — Cài qua Wireless ADB bằng script tự động (Khuyên dùng)
-1. Bật Wireless ADB (cổng `5555`) trên màn hình Geely EX2, nối laptop và xe cùng Wi-Fi, xem IP xe trong `Cài đặt › Wi-Fi`.
-2. Tải về **`GeelyOS-EX2-v2.1.0.apk`** và **[`ADB_Setup_EX2Cockpit.ps1`](ADB_Setup_EX2Cockpit.ps1)** đặt cùng một thư mục.
-3. Mở **PowerShell** trên Windows và chạy:
-   ```powershell
-   .\ADB_Setup_EX2Cockpit.ps1 -CarIp <IP_MAN_HINH_XE>
-   ```
-   *(Để hoàn tác toàn bộ cài đặt về nguyên trạng: `.\ADB_Setup_EX2Cockpit.ps1 -CarIp <IP_MAN_HINH_XE> -Restore`)*
-
-### Cách 2 — Cài trực tiếp bằng USB
-Chép **`GeelyOS-EX2-v2.1.0.apk`** vào USB, cắm vào xe, mở bằng trình quản lý tệp để cài đặt rồi cấp quyền trong mục **Cài đặt** của ứng dụng.
 
 ---
 
