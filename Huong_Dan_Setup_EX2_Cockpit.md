@@ -57,7 +57,7 @@
 
 ---
 
-## Bước 3: Tự động cài `Geely OS by Nam Tran (v2.1.0)` lên xe (1-Click)
+## Bước 3: Tự động cài `Geely OS by Nam Tran (v1.0)` lên xe (1-Click)
 
 1. Trên màn hình xe, mở **Cài đặt › Wi-Fi**, kết nối vào mạng **Wi-Fi nhà** hoặc **Điểm phát Wi-Fi (Hotspot) từ điện thoại** sao cho **laptop và xe dùng chung một mạng**.
 2. Trên laptop Windows, bấm đúp lại **`Cai_Dat_Tu_Dong_GeelyOS.bat`** → chọn phím **`2`** (`Tự động quét tìm xe qua Wi-Fi & Cài đặt Geely OS v1.0`):
@@ -71,7 +71,7 @@
    - Cấp sẵn các quyền an toàn (`Vị trí`, `Micro`, `Lưu trữ`, `Write Settings`, `Cài APK`).
    - Bật `force_resizable_activities 1` để chia đôi màn hình 70/30 mượt mọi app.
    - Thêm vào `deviceidle whitelist` (có chốt kiểm tra **≤ 3 app** bảo vệ 6 GB RAM & nhiệt độ chip).
-   - Xuất báo cáo đọc-chỉ `IHU629G_ADB_Dump.txt` để sẵn sàng map CAN-bus Phase 2.
+   - Xuất báo cáo đọc-chỉ `IHU629G_ADB_Dump.txt` để đối chiếu thông số xe khi cần.
 
 ---
 
@@ -91,7 +91,7 @@
 
 1. Sau khi hoàn thành **Bước 2** (hoặc dùng **Kho ứng dụng** có sẵn sau Bước 2), tải **`GeelyOS-EX2-v1.0.apk`** chép vào USB.
 2. Cắm USB vào xe, mở bằng trình quản lý tệp (hoặc Kho ứng dụng) để cài trực tiếp.
-3. Mở **Geely OS** trên màn hình xe → bấm icon **Bánh răng (`Cài đặt`)** góc trên phải → bấm **Cấp quyền** cho từng mục trong danh sách (Vị trí/Micro/Lưu trữ, Trợ năng Accessibility cho chia đôi 70/30 & phím vô lăng, Đọc thông báo cho biển báo Vietmap & nhạc, Ghi cài đặt hệ thống cho độ sáng Ngày/Đêm).
+3. Mở **Geely OS** trên màn hình xe → bấm mục **`Cài đặt`** ở thanh giữa phía dưới → bấm **Cấp quyền** cho từng mục trong danh sách (Vị trí/Micro/Lưu trữ, Trợ năng Accessibility cho chia đôi 70/30 & phím vô lăng, Đọc thông báo cho biển báo Vietmap & nhạc, Ghi cài đặt hệ thống cho độ sáng Ngày/Đêm).
 4. Bấm **`Đặt / Trả màn hình chính`** để chọn **Geely OS** làm màn hình Home (muốn quay lại màn gốc bất kỳ lúc nào chỉ cần bấm lại nút này).
 
 ---
