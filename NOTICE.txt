@@ -1,0 +1,8 @@
+Geely OS by Nam Tran (GeelyOS-EX2) — Community Free Distribution
+
+This repository contains free binary releases (APK), ADB setup scripts, and documentation
+for Geely EX2 (IHU629G / Android 9 / Flyme Auto E 1.8.0) owners in Vietnam.
+
+- Free to download, install, and share for personal non-commercial vehicle use.
+- Provided "AS IS" without warranty of any kind.
+- Independent community software; not affiliated with or endorsed by Geely Auto.
