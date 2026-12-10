@@ -13,8 +13,8 @@ $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $pkg = "com.ex2cockpit.auto"
-$apkName = "GeelyOS-EX2-v3.0.0.apk"
-$apkUrl = "https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/GeelyOS-EX2-v3.0.0.apk"
+$apkName = "GeelyOS-EX2-v1.0.apk"
+$apkUrl = "https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/GeelyOS-EX2-v1.0.apk"
 $platformToolsUrl = "https://dl.google.com/android/repository/platform-tools-latest-windows.zip"
 $usbPackUrl = "https://ex2.vn/download/goi-usb-kho-ung-dung-geely-ex2-v12.zip"
 
@@ -334,7 +334,7 @@ function Run-Install-Main([string]$adb, [string]$targetIp, [string]$extraAppsDir
     (& $adb shell dumpsys car_service) | ForEach-Object { [void]$dumpOut.AppendLine($_) }
     $dumpOut.ToString() | Set-Content -Path $dumpFile -Encoding UTF8
 
-    Write-Host "`n>>> HOAN TAT CAI DAT GEELY OS v3.0.0! <<<`n" -ForegroundColor Green
+    Write-Host "`n>>> HOAN TAT CAI DAT GEELY OS v1.0! <<<`n" -ForegroundColor Green
     Write-Host "KIEM TRA AN TOAN BAT BUOC TREN XE:" -ForegroundColor Yellow
     Write-Host "  1. Vao so lui (R): Camera 360 phai bat len tuc thi (< 1 giay)."
     Write-Host "  2. Thanh dieu hoa (HVAC) & cai dat xe goc hoat dong binh thuong."
@@ -371,10 +371,10 @@ if ($CarIp -ne "") {
 # === INTERACTIVE ZERO-PREREQUISITE MENU ===
 Clear-Host
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "   GEELY OS BY NAM TRAN (v3.0.0) - CAI DAT TU DONG 1-CLICK" -ForegroundColor Cyan
+Write-Host "   GEELY OS BY NAM TRAN (v1.0) - CAI DAT TU DONG 1-CLICK" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host "  [1] Chuan bi USB mo khoa ADB cho xe Geely EX2 (Tu tai & chep vao USB)"
-Write-Host "  [2] Tu dong quet tim xe qua Wi-Fi & Cai dat Geely OS v3.0.0"
+Write-Host "  [2] Tu dong quet tim xe qua Wi-Fi & Cai dat Geely OS v1.0"
 Write-Host "  [3] Cai them app trong thu muc .\apks\ (MicroG, YouTube, Vietmap...)"
 Write-Host "  [4] Khoi phuc nguyen trang cai dat ADB (-Restore)"
 Write-Host "  [5] Xem ma mo menu an (#*) theo gio hien tai"

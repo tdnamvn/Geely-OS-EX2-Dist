@@ -1,20 +1,23 @@
-﻿# Geely OS by Nam Tran — Geely EX2 (v3.0.0 Windows 11 Fluent Edition)
+﻿# Geely OS by Nam Tran — Phiên bản 1.0 (Geely EX2 Việt Nam)
 
-Ứng dụng nâng cấp màn hình trung tâm cho xe điện **Geely EX2** (thị trường Việt Nam — `IHU629G`, Android 9 / Flyme Auto E 1.8.0, chia sẻ miễn phí cho cộng đồng).
+Ứng dụng nâng cấp màn hình trung tâm dành cho xe điện **Geely EX2** (thị trường Việt Nam, chia sẻ miễn phí cho cộng đồng).
 
-> **Tải trực tiếp bản mới nhất (`v3.0.0`):**  
-> - **[Tải GeelyOS-EX2-v3.0.0.apk (40.79 MB)](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/GeelyOS-EX2-v3.0.0.apk)** *(Cài USB hoặc tự động)*  
-> - **[Tải Cai_Dat_Tu_Dong_GeelyOS.bat](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/Cai_Dat_Tu_Dong_GeelyOS.bat)** + **[ADB_Setup_EX2Cockpit.ps1](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/ADB_Setup_EX2Cockpit.ps1)** *(Bộ cài tự động 1-Click trên Windows — tự tải ADB, tự tạo USB mở khóa, tự dò IP xe & cài APK)*  
+> **Tải trực tiếp Phiên bản 1.0 (`v1.0`):**  
+> - **[Tải GeelyOS-EX2-v1.0.apk (40.84 MB)](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/GeelyOS-EX2-v1.0.apk)** *(Cài qua USB hoặc tự động)*  
+> - **[Tải Cai_Dat_Tu_Dong_GeelyOS.bat](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/Cai_Dat_Tu_Dong_GeelyOS.bat)** + **[ADB_Setup_EX2Cockpit.ps1](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/ADB_Setup_EX2Cockpit.ps1)** *(Bộ cài tự động 1-Click trên Windows — tự tải ADB, tạo USB mở khóa, dò IP xe & cài APK)*  
 > - **Trang Releases:** https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases  
-> - **SHA-256 (`GeelyOS-EX2-v3.0.0.apk`):** `F0C3B71E912F023DE084ECD8F80757D4BB826FA3D602A81FC8A129153377E4A6`
+> - **SHA-256 (`GeelyOS-EX2-v1.0.apk`):** `404D2AFE2DF8E42EE7494E35C446CA296631FF3DAB1713D435910D0DEEE577B3`
 
 ---
 
-## Điểm mới ở v3.0.0 (Windows 11 Fluent 2 Redesign)
+## Tính năng nổi bật (Phiên bản 1.0)
 
-- **Giao diện Windows 11 Fluent 2 (Mica & Acrylic) hoàn toàn mới:** Thiết kế độc lập 100%, viền ánh sáng Acrylic tinh tế, sử dụng **Taskbar căn giữa kiểu Windows 11** và **cỡ chữ lớn (`12.5sp–36sp`)** dễ quan sát khi lái xe.
-- **Logo `Geely OS by Nam Tran` cỡ lớn & Hộp thoại About:** Phóng to logo chữ ký cất điệu trên thanh tiêu đề; bấm vào logo hoặc nút **About** để xem phiên bản lớn, thông tin bản dựng (`v3.0.0`), danh sách tính năng và tác giả **Nam Tran**.
-- **Bảo toàn & nâng cấp toàn bộ lõi ổn định:** Giữ nguyên khả năng chia đôi màn hình 70/30 không cần Root (hỗ trợ Android 9), áp suất lốp TPMS chuẩn trục 4 bánh, ghi nhớ 100% cài đặt xe khi tắt/nổ máy và kiểm định an toàn Camera 360° / CAN-bus.
+- **Giao diện trực quan, chữ lớn dễ nhìn:** Bố cục cân đối dành riêng cho màn hình ngang trên xe hơi, logo **Geely OS by Nam Tran** rõ nét kèm mục **About** giới thiệu chi tiết.
+- **Thời tiết thực tế qua GPS & Internet:** Tự động cập nhật nhiệt độ ngoài trời và địa điểm theo vị trí xe; chạm vào nhiệt độ để mở bảng dự báo theo giờ và 7 ngày tới.
+- **Điều hòa đầy đủ Gió trong / Gió ngoài:** Tích hợp riêng hai nút **Gió trong** và **Gió ngoài** cả trên bảng điều hòa chính lẫn thanh điều khiển nhanh dưới đáy màn hình.
+- **Áp suất lốp TPMS 4 bánh cân đối & Hành trình GPS:** Hiển thị thông số từng lốp chính giữa thẻ, đo tốc độ, quãng đường và cảnh báo tốc độ.
+- **Tự động ghi nhớ cài đặt xe:** Lưu lại chế độ lái, thu hồi năng lượng, điều hòa và các tùy chọn quen thuộc sau khi tắt máy.
+- **Chia đôi màn hình 70 / 30 & An toàn với xe gốc:** Chạy song song bản đồ dẫn đường (Vietmap Live / Google Maps) với YouTube, giữ nguyên phản hồi Camera 360° khi vào số lùi.
 
 ---
 
@@ -30,11 +33,11 @@
 
 ## Giao diện thực tế (`1920x1080` Landscape)
 
-![Geely OS by Nam Tran v3.0.0 - Windows 11 Fluent Home](docs/images/home.png)
+![Geely OS by Nam Tran v1.0 - Màn hình chính](docs/images/home.png)
 
-| Hộp thoại About & Logo lớn `Geely OS by Nam Tran` | Cài đặt 100% Xe Geely EX2 VN & Tự khôi phục |
+| Dự báo thời tiết GPS & Internet (7 ngày) | Cửa sổ About `Geely OS by Nam Tran` |
 | :---: | :---: |
-| ![About Geely OS v3.0.0](docs/images/about.png) | ![Cài đặt xe Geely EX2](docs/images/vehicle-settings.png) |
+| ![Thời tiết thực tế GPS & Internet](docs/images/weather.png) | ![About Geely OS v1.0](docs/images/about.png) |
 
 ---
 
