@@ -192,6 +192,9 @@ function Run-Rollback([string]$adb, [string]$targetIp) {
     if ($bak.enable_freeform_support -ne $null -and $bak.enable_freeform_support -ne "null") {
         & $adb shell settings put global enable_freeform_support $bak.enable_freeform_support
     }
+    if ($bak.enable_non_resizable_multi_window -ne $null -and $bak.enable_non_resizable_multi_window -ne "null") {
+        & $adb shell settings put global enable_non_resizable_multi_window $bak.enable_non_resizable_multi_window
+    }
     if ($bak.enabled_accessibility_services -ne $null) {
         if ($bak.enabled_accessibility_services -eq "null" -or $bak.enabled_accessibility_services -eq "") {
             & $adb shell settings delete secure enabled_accessibility_services
@@ -253,6 +256,7 @@ function Run-Install-Main([string]$adb, [string]$targetIp, [string]$extraAppsDir
     Log "=== BUOC 2: Sao luu gia tri he thong truoc khi sua doi ==="
     $curResizable = (& $adb shell settings get global force_resizable_activities | Out-String).Trim()
     $curFreeform = (& $adb shell settings get global enable_freeform_support | Out-String).Trim()
+    $curNonRes = (& $adb shell settings get global enable_non_resizable_multi_window | Out-String).Trim()
     $curAcc = (& $adb shell settings get secure enabled_accessibility_services | Out-String).Trim()
     $curNotif = (& $adb shell settings get secure enabled_notification_listeners | Out-String).Trim()
 
@@ -262,6 +266,7 @@ function Run-Install-Main([string]$adb, [string]$targetIp, [string]$extraAppsDir
         device = $device
         force_resizable_activities = $curResizable
         enable_freeform_support = $curFreeform
+        enable_non_resizable_multi_window = $curNonRes
         enabled_accessibility_services = $curAcc
         enabled_notification_listeners = $curNotif
     } | ConvertTo-Json | Set-Content -Path $backupFile -Encoding UTF8
@@ -281,10 +286,12 @@ function Run-Install-Main([string]$adb, [string]$targetIp, [string]$extraAppsDir
     foreach ($p in $perms) {
         & $adb shell pm grant $pkg $p 2>$null
     }
+    & $adb shell pm grant $pkg android.permission.WRITE_SECURE_SETTINGS 2>$null
     & $adb shell appops set $pkg WRITE_SETTINGS allow
     & $adb shell appops set $pkg REQUEST_INSTALL_PACKAGES allow
     & $adb shell settings put global force_resizable_activities 1
     & $adb shell settings put global enable_freeform_support 1
+    & $adb shell settings put global enable_non_resizable_multi_window 1
 
     # Tu dong bat Tro nang (Accessibility) cho Chia doi man hinh & Phim vo lang
     $accComp = "$pkg/$pkg.service.SteeringWheelService"

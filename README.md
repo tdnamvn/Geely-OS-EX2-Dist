@@ -3,11 +3,11 @@
 Ứng dụng nâng cấp màn hình trung tâm dành cho xe điện **Geely EX2** (thị trường Việt Nam, chia sẻ miễn phí cho cộng đồng).
 
 > **Tải trực tiếp Phiên bản 1.0 (`v1.0`):**  
-> - **[Tải GeelyOS-EX2-v1.0.apk (40.84 MB)](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/GeelyOS-EX2-v1.0.apk)** *(Cài qua USB hoặc tự động)*  
+> - **[Tải GeelyOS-EX2-v1.0.apk (3.63 MB)](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/GeelyOS-EX2-v1.0.apk)** *(Cài qua USB hoặc tự động)*  
 > - **[Tải Cai_Dat_Tu_Dong_GeelyOS.bat](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/Cai_Dat_Tu_Dong_GeelyOS.bat)** + **[ADB_Setup_EX2Cockpit.ps1](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/ADB_Setup_EX2Cockpit.ps1)** *(Bộ cài tự động 1-Click trên Windows — tự tải ADB, tạo USB mở khóa, dò IP xe & cài APK)*  
 > - **[Video hướng dẫn chi tiết từng bước (1080p MP4)](https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases/latest/download/Huong_Dan_Cai_Dat_GeelyOS_v1.0.mp4)** *(~3 phút 54 giây, Full HD có thuyết minh giọng nữ chi tiết từ Bước 0 tới kiểm tra an toàn)*  
 > - **Trang Releases:** https://github.com/tdnamvn/Geely-OS-EX2-Dist/releases  
-> - **SHA-256 (`GeelyOS-EX2-v1.0.apk`):** `404D2AFE2DF8E42EE7494E35C446CA296631FF3DAB1713D435910D0DEEE577B3`
+> - **SHA-256 (`GeelyOS-EX2-v1.0.apk`):** `19A22488494876827B28FB9232B18EEE42534E33D2E979251A97B7110DFD4D78`
 
 ---
 
